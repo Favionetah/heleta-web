@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HELETA - Galletas estilo New York en Bolivia. Heletas Clásicas y Premium, packs y sucursales. SO B*OKING GOOD.">
+  <title>HELETA | Galletas NY Style en Bolivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#inicio" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-side nav-left">
+        <a class="nav-link" href="#inicio" data-i18n="nav.home">Inicio</a>
+        <a class="nav-link" href="#menu" data-i18n="nav.menu">Menú</a>
+      </div>
+
+      <a class="brand" href="#inicio" aria-label="HELETA inicio">
+        <img src="imagenes/logo%20heleta.jpg" alt="Logo HELETA" class="brand-logo" width="447" height="447">
+      </a>
+
+      <div class="nav-side nav-right">
+        <a class="nav-link" href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a class="nav-link" href="#ubicaciones" data-i18n="nav.locations">Ubicaciones</a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Cambiar idioma a inglés">
+          <span class="lang-option is-active" data-lang="es">ES</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-option" data-lang="en">EN</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-dark" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="poster-word poster-word-a">NY STYLE</span>
+        <span class="poster-word poster-word-b">COOKIE</span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="sticker" data-i18n="hero.slogan">SO B*OKING GOOD</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Franquicia boliviana • Since 2020</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line" data-i18n="hero.title1">GALLETAS</span>
+            <span class="line" data-i18n="hero.title2">NY STYLE</span>
+            <span class="line hero-title-accent" data-i18n="hero.title3">HECHAS EN BOLIVIA</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">Grandotas, suaves por dentro y crujientes por fuera. No se dice galleta, se dice <strong>Heleta</strong>.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu" data-i18n="hero.ctaMenu">Ver menú</a>
+            <a class="btn btn-secondary" href="#ubicaciones" data-i18n="hero.ctaLocations">Ubicaciones</a>
+          </div>
+          <div class="hero-stats" aria-label="Resumen">
+            <div class="stat"><span class="stat-num">4</span><span class="stat-label" data-i18n="hero.statClassic">Clásicas</span></div>
+            <div class="stat"><span class="stat-num">8</span><span class="stat-label" data-i18n="hero.statPremium">Premium</span></div>
+            <div class="stat"><span class="stat-num">2</span><span class="stat-label" data-i18n="hero.statPacks">Packs</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="cookie-stage">
+            <div class="cookie-glow" aria-hidden="true"></div>
+            <img src="imagenes/galletaSinFondo_PlaceHolder.png" alt="Galleta HELETA" class="hero-cookie" width="3000" height="3000" fetchpriority="high">
+            <div class="price-badge" aria-hidden="true">
+              <span data-i18n="hero.badgeTop">RECIÉN</span>
+              <strong data-i18n="hero.badgeMid">HORNEADAS</strong>
+              <span data-i18n="hero.badgeBottom">NY STYLE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>SO B*OKING GOOD</span><span>•</span><span>HELETAS CLÁSICAS</span><span>•</span><span>HELETAS PREMIUM</span><span>•</span><span>PACKS X3 Y X6</span><span>•</span><span>NY STYLE</span><span>•</span>
+          <span>SO B*OKING GOOD</span><span>•</span><span>HELETAS CLÁSICAS</span><span>•</span><span>HELETAS PREMIUM</span><span>•</span><span>PACKS X3 Y X6</span><span>•</span><span>NY STYLE</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu section-light" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head menu-head">
+          <p class="section-kicker" data-i18n="menu.kicker">El antojo empieza aquí</p>
+          <h2 class="section-title" id="menu-title" data-i18n="menu.title">NUESTRO MENÚ</h2>
+          <p class="section-lead" data-i18n="menu.lead">Elige tu favorita entre nuestras Heletas Clásicas y Premium. Los packs son por la misma categoría.</p>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Categorías de menú">
+          <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-clasicas" id="tab-clasicas" data-tab="clasicas">
+            <span class="tab-label" data-i18n="menu.classicTab">Heletas Clásicas</span>
+            <span class="tab-price">Bs 14</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-premium" id="tab-premium" data-tab="premium">
+            <span class="tab-label" data-i18n="menu.premiumTab">Heletas Premium</span>
+            <span class="tab-price">Bs 15–16</span>
+          </button>
+        </div>
+
+        <div class="menu-panels">
+          <div class="menu-panel is-active" role="tabpanel" id="panel-clasicas" aria-labelledby="tab-clasicas" data-panel="clasicas">
+            <div class="menu-grid" id="grid-clasicas"></div>
+            <div class="packs-block">
+              <div class="packs-head">
+                <p class="packs-kicker" data-i18n="menu.packsKicker">Arma tu pack</p>
+                <h3 data-i18n="menu.packsClassicTitle">Packs Clásicos</h3>
+                <p class="packs-rule" data-i18n="menu.packsRule">Misma categoría, sin mezclar.</p>
+              </div>
+              <div class="packs-grid">
+                <article class="pack-card ticket-card">
+                  <div class="ticket-stub">
+                    <span class="pack-count">x3</span>
+                    <span class="pack-stub-label" data-i18n="menu.packClassicStub">CLÁSICAS</span>
+                  </div>
+                  <div class="ticket-body">
+                    <div class="pack-top"><span class="pack-name" data-i18n="menu.pack3Classic">Pack 3 Clásicas</span></div>
+                    <p class="pack-desc" data-i18n="menu.pack3ClassicDesc">3 galletas clásicas a elección.</p>
+                    <div class="pack-price">Bs 42</div>
+                  </div>
+                </article>
+                <article class="pack-card ticket-card">
+                  <div class="ticket-stub">
+                    <span class="pack-count">x6</span>
+                    <span class="pack-stub-label" data-i18n="menu.packClassicStub">CLÁSICAS</span>
+                  </div>
+                  <div class="ticket-body">
+                    <div class="pack-top"><span class="pack-name" data-i18n="menu.pack6Classic">Pack 6 Clásicas</span></div>
+                    <p class="pack-desc" data-i18n="menu.pack6ClassicDesc">6 galletas clásicas para compartir.</p>
+                    <div class="pack-price">Bs 84</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-panel" role="tabpanel" id="panel-premium" aria-labelledby="tab-premium" data-panel="premium" hidden>
+            <div class="menu-grid" id="grid-premium"></div>
+            <div class="packs-block packs-block-premium">
+              <div class="packs-head">
+                <p class="packs-kicker" data-i18n="menu.packsKicker">Arma tu pack</p>
+                <h3 data-i18n="menu.packsPremiumTitle">Packs Premium</h3>
+                <p class="packs-rule" data-i18n="menu.packsPremiumRule">Misma categoría. El precio depende de las galletas elegidas.</p>
+              </div>
+              <div class="packs-grid">
+                <article class="pack-card ticket-card ticket-card-premium">
+                  <div class="ticket-stub">
+                    <span class="pack-count">x3</span>
+                    <span class="pack-stub-label" data-i18n="menu.packPremiumStub">PREMIUM</span>
+                  </div>
+                  <div class="ticket-body">
+                    <div class="pack-top"><span class="pack-name" data-i18n="menu.pack3Premium">Pack 3 Premium</span></div>
+                    <p class="pack-desc" data-i18n="menu.pack3PremiumDesc">3 galletas premium a elección, misma categoría.</p>
+                    <div class="pack-price"><span class="pack-from" data-i18n="menu.from">Desde</span> Bs 45</div>
+                  </div>
+                </article>
+                <article class="pack-card ticket-card ticket-card-premium">
+                  <div class="ticket-stub">
+                    <span class="pack-count">x6</span>
+                    <span class="pack-stub-label" data-i18n="menu.packPremiumStub">PREMIUM</span>
+                  </div>
+                  <div class="ticket-body">
+                    <div class="pack-top"><span class="pack-name" data-i18n="menu.pack6Premium">Pack 6 Premium</span></div>
+                    <p class="pack-desc" data-i18n="menu.pack6PremiumDesc">6 galletas premium para compartir, misma categoría.</p>
+                    <div class="pack-price"><span class="pack-from" data-i18n="menu.from">Desde</span> Bs 90</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section-dark" id="nosotros" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media">
+          <div class="about-poster">
+            <span class="about-poster-tag">NEW YORK STYLE • BOLIVIA</span>
+            <img src="imagenes/galletaSinFondo_PlaceHolder.png" alt="" class="about-cookie" width="3000" height="3000" loading="lazy">
+            <div class="about-stamp">SINCE 2020</div>
+            <div class="about-sticker" aria-hidden="true">SO B*OKING GOOD</div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="section-kicker" data-i18n="about.kicker">Nosotros</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">NO SE DICE GALLETA.<br>SE DICE HELETA.</h2>
+          <p class="about-lead" data-i18n="about.lead">Galletas estilo New York, horneadas en Bolivia, con actitud de barrio y corazón grandote.</p>
+          <div class="about-body">
+            <p class="about-text" data-i18n="about.p1">En HELETA horneamos galletas estilo New York: grandotas, suaves por dentro y con ese toque crujiente que te hace querer otra. Nacimos en Bolivia en 2020 con una idea simple: hacer galletas que se sientan como un plan, no solo como un postre.</p>
+            <p class="about-text" data-i18n="about.p2">Hoy somos una franquicia boliviana que lleva el antojo a otro nivel. Cada Heleta está hecha para compartirse, regalarse o comerse sin culpa... bueno, con poquita culpa.</p>
+          </div>
+          <div class="about-slogan" aria-label="Slogan">SO B*OKING GOOD</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="locations section-light" id="ubicaciones" aria-labelledby="locations-title">
+      <div class="container">
+        <div class="section-head locations-head">
+          <p class="section-kicker" data-i18n="locations.kicker">Dónde encontrarnos</p>
+          <h2 class="section-title" id="locations-title" data-i18n="locations.title">UBICACIONES</h2>
+          <p class="section-lead" data-i18n="locations.lead">Pasa por tu sucursal más cercana y llévate tu Heleta favorita. Para horarios actualizados, consulta nuestras redes.</p>
+        </div>
+        <div class="locations-directory" id="locations-grid"></div>
+        <p class="locations-note" data-i18n="locations.note">También tenemos presencia en Sucre y Potosí. Síguenos en redes para novedades y nuevas aperturas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-marquee" aria-hidden="true">
+      <span>SO B*OKING GOOD</span><span>•</span><span>HELETA</span><span>•</span><span>NY STYLE</span><span>•</span><span>BOLIVIA</span><span>•</span>
+      <span>SO B*OKING GOOD</span><span>•</span><span>HELETA</span><span>•</span><span>NY STYLE</span><span>•</span><span>BOLIVIA</span><span>•</span>
+    </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="imagenes/logo%20heleta.jpg" alt="HELETA" class="footer-logo" width="447" height="447" loading="lazy">
+        <p class="footer-slogan">SO B*OKING GOOD</p>
+        <p class="footer-text" data-i18n="footer.text">Galletas estilo New York, horneadas en Bolivia.</p>
+      </div>
+      <div class="footer-links">
+        <h3 data-i18n="footer.nav">Navegación</h3>
+        <a href="#inicio" data-i18n="nav.home">Inicio</a>
+        <a href="#menu" data-i18n="nav.menu">Menú</a>
+        <a href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a href="#ubicaciones" data-i18n="nav.locations">Ubicaciones</a>
+      </div>
+      <div class="footer-social">
+        <h3 data-i18n="footer.social">Síguenos</h3>
+        <div class="social-links">
+          <a href="https://www.instagram.com/heletagalleta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram HELETA">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11.5 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.tiktok.com/@heleta" target="_blank" rel="noopener noreferrer" aria-label="TikTok HELETA">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h2.2c.3 1.7 1.4 3.1 3 3.8V9c-1.8-.1-3.5-.7-5-1.8v6.3a5.5 5.5 0 1 1-4.7-5.4v2.3a3.2 3.2 0 1 0 2.5 3.1V3z"/></svg>
+            <span>TikTok</span>
+          </a>
+          <a href="https://www.facebook.com/HeletaGalleta" target="_blank" rel="noopener noreferrer" aria-label="Facebook HELETA">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 22v-8h3l1-4h-4V7.5A1.5 1.5 0 0 1 14.5 6H17V2h-2.5A5.5 5.5 0 0 0 9 7.5V10H6v4h3v8h4z"/></svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p><span id="year"></span> Desarrollado Por: Favio Estefano Sandy Gonzales</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
