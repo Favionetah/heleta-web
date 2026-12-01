@@ -107,7 +107,14 @@
   };
 
   let currentLang = localStorage.getItem('heleta-lang') || 'es';
+  let refreshTimer;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function refreshAnimations() {
+    if (!window.ScrollTrigger) return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => window.ScrollTrigger.refresh(), 160);
+  }
 
   function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key; }
 
@@ -122,10 +129,21 @@
     document.querySelectorAll('.lang-option').forEach(opt => {
       opt.classList.toggle('is-active', opt.dataset.lang === currentLang);
     });
-    const toggle = document.getElementById('lang-toggle');
-    toggle.setAttribute('aria-label', currentLang === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish');
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.setAttribute('aria-label', currentLang === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish');
+    });
+    updateNavToggleLabel();
     renderProducts();
     renderLocations();
+  }
+
+  function updateNavToggleLabel(open) {
+    const toggle = document.getElementById('nav-toggle');
+    if (!toggle) return;
+    const isOpen = typeof open === 'boolean' ? open : document.body.classList.contains('nav-open');
+    toggle.setAttribute('aria-label', currentLang === 'es'
+      ? (isOpen ? 'Cerrar menú' : 'Abrir menú')
+      : (isOpen ? 'Close menu' : 'Open menu'));
   }
 
   function renderProducts() {
@@ -204,20 +222,59 @@
   }
 
   function setupLang() {
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      localStorage.setItem('heleta-lang', currentLang);
-      applyI18n();
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        localStorage.setItem('heleta-lang', currentLang);
+        applyI18n();
+        refreshAnimations();
+      });
     });
+  }
+
+  function setupMobileNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
+
+    const setOpen = open => {
+      document.body.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
+      updateNavToggleLabel(open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(!document.body.classList.contains('nav-open'));
+    });
+    menu.querySelectorAll('a[href^="#"], [data-lang-toggle]').forEach(el => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && document.body.classList.contains('nav-open')) setOpen(false);
+    });
+    setOpen(false);
   }
 
   function setupHeader() {
     const header = document.getElementById('site-header');
+    const syncHeaderHeight = () => {
+      document.documentElement.style.setProperty('--header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+    };
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
     onScroll();
+    syncHeaderHeight();
     window.addEventListener('scroll', onScroll, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(header);
+    else window.addEventListener('resize', syncHeaderHeight);
 
-    const links = document.querySelectorAll('.nav-link[href^="#"]');
+    const links = document.querySelectorAll('.nav-link[href^="#"], .mobile-link[href^="#"]');
     const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const obs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -289,6 +346,9 @@
         y: 28, opacity: 0, duration: 0.55, ease: 'power3.out'
       });
     });
+
+    window.addEventListener('resize', refreshAnimations, { passive: true });
+    window.addEventListener('orientationchange', refreshAnimations);
   }
 
   function init() {
@@ -297,6 +357,7 @@
     setupTabs();
     setupLang();
     setupHeader();
+    setupMobileNav();
     setupAnimations();
   }
 

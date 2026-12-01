@@ -9,7 +9,8 @@ Sitio one-page para HELETA, franquicia boliviana de galletas estilo New York.
 - Inicio, Menú (Heletas Clásicas y Premium + packs), Nosotros y Ubicaciones.
 - Cambio de idioma ES/EN con preferencia guardada en `localStorage`.
 - Animaciones con GSAP vía CDN y respeto a `prefers-reduced-motion`.
-- Diseño adaptable y despliegue estático en Cloudflare Pages / GitHub Pages.
+- Diseño adaptable con menú móvil de pantalla completa (hamburguesa).
+- Despliegue estático en Cloudflare Pages / GitHub Pages.
 
 ## Ejecutar en local
 

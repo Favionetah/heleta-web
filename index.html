@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="HELETA - Galletas estilo New York en Bolivia. Heletas Clásicas y Premium, packs y sucursales. SO B*OKING GOOD.">
   <title>HELETA | Galletas NY Style en Bolivia</title>
+  <link rel="icon" href="imagenes/logo%20heleta.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
@@ -27,14 +28,37 @@
       <div class="nav-side nav-right">
         <a class="nav-link" href="#nosotros" data-i18n="nav.about">Nosotros</a>
         <a class="nav-link" href="#ubicaciones" data-i18n="nav.locations">Ubicaciones</a>
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Cambiar idioma a inglés">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés">
           <span class="lang-option is-active" data-lang="es">ES</span>
           <span class="lang-sep">/</span>
           <span class="lang-option" data-lang="en">EN</span>
         </button>
       </div>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </nav>
   </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <p class="mobile-menu-kicker">SO B*OKING GOOD</p>
+      <nav class="mobile-menu-nav" aria-label="Navegación móvil">
+        <a class="mobile-link" href="#inicio" data-i18n="nav.home">Inicio</a>
+        <a class="mobile-link" href="#menu" data-i18n="nav.menu">Menú</a>
+        <a class="mobile-link" href="#nosotros" data-i18n="nav.about">Nosotros</a>
+        <a class="mobile-link" href="#ubicaciones" data-i18n="nav.locations">Ubicaciones</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés">
+          <span class="lang-option is-active" data-lang="es">ES</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-option" data-lang="en">EN</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <main>
     <section class="hero section-dark" id="inicio" aria-labelledby="hero-title">
